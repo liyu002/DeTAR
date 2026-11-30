@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeTAR: Semantic Delta Tokens for Autoregressive Video Generation</title>
+<meta name="description" content="DeTAR decouples autoregressive reasoning from diffusion rendering with semantic delta tokens, enabling long video generation, zero-shot motion transfer, and fine-grained temporal control.">
+<meta property="og:title" content="Semantic Delta Tokens for Autoregressive Video Generation">
+<meta property="og:description" content="An AR model predicts how a video evolves as semantic delta tokens, and a diffusion model renders them.">
+<meta property="og:image" content="static/images/teaser.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<nav class="topnav" id="topnav">
+  <a class="brand" href="#top">De<span>TAR</span></a>
+  <div class="navlinks">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#long">Long Video</a>
+    <a href="#tempo">Temporal Control</a>
+    <a href="#transfer">Motion Transfer</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="title">
+    <span class="grad">Semantic Delta Tokens</span><br>for Autoregressive Video Generation
+  </h1>
+
+  <div class="authors">
+    <span>Liyu Jia<sup>1*</sup></span>
+    <span>Mingyuan Zhang<sup>1*&dagger;</sup></span>
+    <span>Wang Lin<sup>2</sup></span>
+    <span>Weijia Wu<sup>3,2</sup></span>
+    <span>Xiaoyu He<sup>1</sup></span>
+    <span>Hanwang Zhang<sup>1</sup></span>
+  </div>
+  <div class="affils">
+    <span><sup>1</sup>Nanyang Technological University</span>
+    <span><sup>2</sup>Zhejiang University</span>
+    <span><sup>3</sup>National University of Singapore</span>
+  </div>
+  <div class="notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+
+  <div class="buttons">
+    <a class="btn" id="btn-paper" href="#" aria-disabled="true" title="Coming soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Paper <small>(soon)</small>
+    </a>
+    <a class="btn" id="btn-arxiv" href="#" aria-disabled="true" title="Coming soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20 M7.5 14h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      arXiv <small>(soon)</small>
+    </a>
+    <a class="btn" href="#" aria-disabled="true" title="Coming soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      Code <small>(soon)</small>
+    </a>
+    <a class="btn ghost" href="#bibtex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      BibTeX
+    </a>
+  </div>
+
+  <div class="hero-video">
+    <video autoplay muted loop playsinline preload="auto" poster="static/posters/long/01.jpg">
+      <source src="static/videos/long/01.mp4" type="video/mp4">
+    </video>
+    <div class="hero-caption">25-second generation from a five-second-trained model. Top: LanDiff. Bottom: DeTAR.</div>
+  </div>
+
+  <p class="tldr"><b>TL;DR</b>&nbsp; An autoregressive vision-language model predicts <em>how</em> a video evolves as compact semantic delta tokens, chunk by chunk, and a diffusion model renders <em>how it looks</em>. Trained only on clips of up to five seconds, DeTAR generates long videos, transfers motion zero-shot, and places events at the second the prompt asks for.</p>
+</header>
+
+<main>
+
+<section id="abstract" class="section narrow">
+  <h2>Abstract</h2>
+  <p class="abstract">
+    Autoregressive (AR) generation is essential for long videos, as each segment builds on the last.
+    AR diffusion models entangle motion with appearance and model physics poorly.
+    Agents separate them only via slow tool calls.
+    Prior decoupled designs train tokenizers for reconstruction and confine causality to short clips.
+    We decouple motion from appearance with <b>semantic delta tokens</b>: an AR model predicts motion as tokens, which a diffusion model renders.
+    Our tokens have three properties.
+    (1) <b>Semantic</b>: predicting semantic feature evolution, not reconstructing appearance, makes them easier to learn.
+    (2) <b>Chunk-level</b>: chunks are encoded independently, enabling chunk-wise causal generation of long videos.
+    (3) <b>Delta</b>: encoding only inter-frame change, 32 tokens per chunk suffice, nearly 50&times; fewer than a 480p frame's roughly 1,500 SigLIP tokens.
+    Built on these tokens, we present <b>DeTAR</b>, which pairs the renderer with a vision-language model reasoning natively from the first frame, optionally with video or text.
+    Extensive experiments show that DeTAR captures physical dynamics, generates well beyond five-second training clips, transfers motion zero-shot, and enables fine-grained temporal control.
+  </p>
+  <div class="stats">
+    <div class="stat"><div class="num">32</div><div class="lbl">tokens per chunk<br>(1/3 second)</div></div>
+    <div class="stat"><div class="num">~50&times;</div><div class="lbl">fewer than a frame's<br>SigLIP tokens</div></div>
+    <div class="stat"><div class="num">5s &rarr; 25s</div><div class="lbl">train short,<br>test long</div></div>
+    <div class="stat"><div class="num">0-shot</div><div class="lbl">motion transfer<br>to new subjects</div></div>
+  </div>
+</section>
+
+<section id="method" class="section">
+  <h2>Method</h2>
+  <figure class="figure">
+    <img src="static/images/teaser.jpg" alt="Semantic delta tokens decouple AR reasoning from diffusion rendering" loading="lazy">
+    <figcaption>Semantic delta tokens decouple AR reasoning from diffusion rendering, enabling long video generation, zero-shot motion transfer, and temporal control.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="static/images/framework.jpg" alt="Overview of DeTAR" loading="lazy">
+    <figcaption>Overview. (a) The tokenizer encodes how a keyframe evolves from the previous one into 32 delta tokens in the SigLIP2 feature space, trained to predict the next frame's distribution over a frozen visual codebook. (b) A vision-language model predicts the delta tokens chunk by chunk from the first frame and optional text or video. (c) A diffusion renderer generates the video from the first frame and the delta tokens.</figcaption>
+  </figure>
+  <div class="cards3">
+    <div class="card"><div class="tag">Semantic</div><p>Tokens follow how semantics change rather than pixel noise, so they are easy for a language model to learn and reason over.</p></div>
+    <div class="card"><div class="tag">Chunk-level</div><p>Each chunk of one third of a second is encoded independently, so generation proceeds causally chunk by chunk, far beyond the training length.</p></div>
+    <div class="card"><div class="tag">Delta</div><p>Only the change between keyframes is encoded: 32 tokens per chunk and 480 tokens for a five-second clip.</p></div>
+  </div>
+</section>
+
+<section id="long" class="section">
+  <h2>Long Video Generation</h2>
+  <p class="lead">25-second videos on VBench-Long. Both DeTAR and the public LanDiff model are trained on short clips; DeTAR keeps the subject and the scene consistent while the motion continues. Top row: LanDiff. Bottom row: DeTAR.</p>
+  <div class="grid g2" data-section="long"></div>
+</section>
+
+<section id="tempo" class="section">
+  <h2>Temporal Control</h2>
+  <p class="lead">Prompts from TempoControl ask for an event at a given second (highlighted in red). Since each chunk covers one third of a second, DeTAR places the event at the requested time. Top row: PhiZero. Bottom row: DeTAR.</p>
+  <div class="grid g3" data-section="tempo"></div>
+</section>
+
+<section id="transfer" class="section">
+  <h2>Zero-Shot Motion Transfer</h2>
+  <p class="lead">The first frame is edited to a new subject, and DeTAR renders it with the delta tokens of the source video, without any fine-tuning. Top row: source. Bottom row: transfer.</p>
+  <div class="grid g3" data-section="transfer"></div>
+</section>
+
+<section id="analysis" class="section">
+  <h2>Analysis</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-target="td">Trajectory Distillation</button>
+    <button class="tab" data-target="tok-physiq">Tokenizer Objective &middot; Physics-IQ</button>
+    <button class="tab" data-target="tok-vbench">Tokenizer Objective &middot; VBench-I2V</button>
+  </div>
+
+  <div class="tabpane active" id="pane-td">
+    <p class="lead">V2V continuations on WorldBench. Rows: ground truth, without trajectory distillation, and with trajectory distillation. Green outlines mark the ground-truth foreground masks. Without distillation, errors accumulate over chunks; with it, the continuations stay close to the ground truth.</p>
+    <div class="grid g3" data-section="td"></div>
+  </div>
+  <div class="tabpane" id="pane-tok-physiq">
+    <p class="lead">TI2V generation on Physics-IQ with tokenizers trained by MSE and by KL. Rows: ground truth, MSE, KL. With the KL tokenizer, the tokens follow semantic changes rather than noise, and the AR model keeps subtle and large motions consistent with the scene.</p>
+    <div class="grid g3" data-section="tok-physiq"></div>
+  </div>
+  <div class="tabpane" id="pane-tok-vbench">
+    <p class="lead">TI2V generation on VBench-I2V with tokenizers trained by MSE (top) and KL (bottom).</p>
+    <div class="grid g3" data-section="tok-vbench"></div>
+  </div>
+</section>
+
+<section id="bibtex" class="section narrow">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" id="copybib" type="button">Copy</button>
+<pre id="bibtext">@article{jia2026semantic,
+  title   = {Semantic Delta Tokens for Autoregressive Video Generation},
+  author  = {Jia, Liyu and Zhang, Mingyuan and Lin, Wang and Wu, Weijia and He, Xiaoyu and Zhang, Hanwang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>This page is built on the idea of the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="close" id="lbclose" aria-label="Close">&times;</button>
+  <video id="lbvideo" controls playsinline></video>
+</div>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
