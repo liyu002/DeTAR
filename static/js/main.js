@@ -10,6 +10,8 @@
     'tok-vbench':  range(7).map((i) => `tok/vbench_i2v_${i}`),
   };
 
+  const DIMS = {"long/01":[720,972],"long/02":[720,972],"long/03":[720,972],"long/04":[720,972],"long/05":[720,972],"td/01":[720,1230],"td/02":[720,1230],"td/03":[720,1230],"td/04":[720,1230],"td/05":[720,1230],"tempo/01":[720,926],"tempo/02":[720,982],"tempo/03":[720,982],"tempo/04":[720,982],"tempo/05":[720,982],"tempo/06":[720,982],"tok/physics_iq_01":[720,1308],"tok/physics_iq_02":[720,1308],"tok/physics_iq_03":[720,1308],"tok/physics_iq_04":[720,1308],"tok/physics_iq_05":[720,1308],"tok/vbench_i2v_01":[720,910],"tok/vbench_i2v_02":[720,910],"tok/vbench_i2v_03":[720,910],"tok/vbench_i2v_04":[720,928],"tok/vbench_i2v_05":[720,910],"tok/vbench_i2v_06":[720,910],"tok/vbench_i2v_07":[720,910],"transfer/01":[720,910],"transfer/02":[720,910],"transfer/03":[720,910],"transfer/04":[720,910],"transfer/05":[720,910]};
+
   // Build the video cards.
   document.querySelectorAll('.grid[data-section]').forEach((grid) => {
     (SECTIONS[grid.dataset.section] || []).forEach((name) => {
@@ -19,6 +21,7 @@
       v.muted = true; v.loop = true; v.playsInline = true;
       v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
       v.preload = 'none';
+      if (DIMS[name]) { v.width = DIMS[name][0]; v.height = DIMS[name][1]; v.style.aspectRatio = `${DIMS[name][0]} / ${DIMS[name][1]}`; }
       v.poster = `static/posters/${name}.jpg`;
       v.dataset.src = `static/videos/${name}.mp4`;
       const zoom = document.createElement('button');
@@ -29,6 +32,27 @@
       card.append(v, zoom);
       grid.append(card);
     });
+  });
+
+  // Wrap each gallery in a strip with previous/next buttons.
+  const arrow = (d) => `<svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  document.querySelectorAll('.grid[data-section]').forEach((grid) => {
+    const strip = document.createElement('div'); strip.className = 'strip';
+    grid.parentNode.insertBefore(strip, grid); strip.append(grid);
+    const prev = document.createElement('button'); prev.className = 'nav prev'; prev.type = 'button'; prev.innerHTML = arrow('M15 5l-7 7 7 7');
+    const next = document.createElement('button'); next.className = 'nav next'; next.type = 'button'; next.innerHTML = arrow('M9 5l7 7-7 7');
+    strip.append(prev, next);
+    const step = () => Math.max(grid.clientWidth * 0.8, 300);
+    prev.addEventListener('click', () => grid.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => grid.scrollBy({ left: step() }));
+    const update = () => {
+      prev.disabled = grid.scrollLeft < 8;
+      next.disabled = grid.scrollLeft + grid.clientWidth > grid.scrollWidth - 8;
+    };
+    grid.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    grid.querySelectorAll('video').forEach((v) => v.addEventListener('loadedmetadata', update));
+    setTimeout(update, 300);
   });
 
   // Load and play videos only while they are on screen.
@@ -42,7 +66,7 @@
         v.pause();
       }
     });
-  }, { rootMargin: '200px 0px', threshold: 0.15 });
+  }, { rootMargin: '200px 400px', threshold: 0.15 });
   document.querySelectorAll('.vcard video').forEach((v) => io.observe(v));
 
   // Tabs in the analysis section.
