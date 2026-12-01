@@ -24,15 +24,14 @@ a:hover { color: var(--primary); }
 .reel-section { padding: 0.5rem 1.5rem 2.6rem; }
 /* each item grows in proportion to its aspect ratio (width / height), so all videos end up exactly the same height */
 .reel { display: flex; gap: 14px; align-items: flex-start; }
-.reel-item { flex: 1.7333 1 0; min-width: 0; }
-.reel-item.reel-stack { flex: 0.8595 1 0; }
+.reel-item { flex: 1 1 0; min-width: 0; }   /* flex-grow is set per item to its width / height ratio */
 .stack-wrap { position: relative; }
 .stack-tag { position: absolute; left: 6px; font-size: 0.68rem; font-weight: 600; color: #fff; background: rgba(49, 46, 129, 0.85); padding: 1px 7px; border-radius: 999px; }
 .stack-tag.top { top: 6px; background: rgba(0, 0, 0, 0.55); }
 .stack-tag.bottom { top: calc(50% + 6px); }
 .reel-item { margin: 0; }
 .reel-item figcaption { font-size: 0.92rem; font-weight: 500; color: var(--primary); text-align: center; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.reel-item video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 22px rgba(49, 46, 129, 0.16); background: #000; }
+.reel-item video { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 22px rgba(49, 46, 129, 0.16); background: #000; }
 .reel-note { text-align: center; font-size: 0.82rem; color: #8a8f98; margin-top: 0.6rem; }
 .tldr { max-width: 900px; margin: 1.4rem auto 0 !important; font-size: 1.08rem !important; color: var(--ink-2) !important; line-height: 1.65; }
 .tldr b { color: var(--primary); }
