@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DeTAR logo">
+  <defs>
+    <clipPath id="delta-clip">
+      <path d="M32 4 L61 58 L3 58 Z" stroke-linejoin="round"/>
+    </clipPath>
+  </defs>
+  <!-- a delta split into three chunks, one per autoregressive step -->
+  <g clip-path="url(#delta-clip)">
+    <rect x="0" y="0"  width="64" height="21.5" fill="#312e81"/>
+    <rect x="0" y="25" width="64" height="15.5" fill="#4f46e5"/>
+    <rect x="0" y="44" width="64" height="20"   fill="#818cf8"/>
+  </g>
+</svg>
