@@ -52,6 +52,8 @@
     const update = () => { badge.textContent = `t = ${Math.floor(v.currentTime)} s`; };
     v.addEventListener('timeupdate', update);
     v.addEventListener('seeked', update);
+    v.addEventListener('play', update);
+    v.addEventListener('loadedmetadata', update);
   });
 
   // Tabs.
