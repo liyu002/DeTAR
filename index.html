@@ -134,8 +134,6 @@
 </section>
 <section class="section">
   <div class="container is-max-desktop">
-    <img src="static/images/teaser.jpg" alt="Semantic delta tokens decouple AR reasoning from diffusion rendering" class="full-img teaser-in-method">
-    <p class="caption has-text-centered">Semantic delta tokens decouple AR reasoning from diffusion rendering, enabling long video generation, zero-shot motion transfer, and temporal control.</p>
     <img src="static/images/framework.jpg" alt="Overview of DeTAR" class="full-img">
     <div class="content has-text-justified caption">
       <p><b>Overview.</b> (a) The tokenizer encodes how a keyframe evolves from the previous one into 32 delta tokens in the SigLIP2 feature space, and is trained to predict the next frame's distribution over a frozen visual codebook. (b) A vision-language model predicts the delta tokens chunk by chunk from the first frame and optional text or video. (c) A diffusion renderer generates the video from the first frame and the delta tokens.</p>
