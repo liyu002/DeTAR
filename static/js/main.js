@@ -46,6 +46,14 @@
   }, { rootMargin: '150px 0px', threshold: 0.1 });
   document.querySelectorAll('.vbox video').forEach((v) => io.observe(v));
 
+  // Time badges on the opening reel: show the current second of each video.
+  document.querySelectorAll('video.timed').forEach((v) => {
+    const badge = v.parentElement.querySelector('.t-badge');
+    const update = () => { badge.textContent = `t = ${Math.floor(v.currentTime)} s`; };
+    v.addEventListener('timeupdate', update);
+    v.addEventListener('seeked', update);
+  });
+
   // Tabs.
   document.querySelectorAll('.tabs li').forEach((li) => {
     li.addEventListener('click', () => {
