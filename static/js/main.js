@@ -34,6 +34,20 @@
     });
   });
 
+  // Previous/next buttons for galleries that scroll sideways.
+  document.querySelectorAll('.vscroll-wrap').forEach((wrap) => {
+    const g = wrap.querySelector('.vscroll');
+    const mk = (cls, icon) => { const b = document.createElement('button'); b.type = 'button'; b.className = `snav ${cls}`; b.innerHTML = `<i class="fas fa-chevron-${icon}"></i>`; wrap.append(b); return b; };
+    const prev = mk('prev', 'left'), next = mk('next', 'right');
+    const step = () => g.clientWidth * 0.6;
+    prev.addEventListener('click', () => g.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => g.scrollBy({ left: step() }));
+    const update = () => { prev.disabled = g.scrollLeft < 6; next.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 6; };
+    g.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    setTimeout(update, 200);
+  });
+
   // Load and play only what is on screen.
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

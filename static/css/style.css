@@ -68,6 +68,25 @@ a:hover { color: var(--primary); }
 .vbox:hover .expand { opacity: 1; }
 .vitem figcaption { font-size: 0.82rem; font-weight: 500; color: #3d434a; text-align: center; margin-top: 0.4rem; line-height: 1.35; }
 
+/* a gallery that shows five videos and scrolls sideways for the rest */
+.vscroll-wrap { position: relative; }
+.vgrid.vscroll {
+  display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--primary) #eceef6;
+}
+.vgrid.vscroll::-webkit-scrollbar { height: 7px; }
+.vgrid.vscroll::-webkit-scrollbar-track { background: #eceef6; border-radius: 7px; }
+.vgrid.vscroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 7px; }
+.vgrid.vscroll .vitem { flex: 0 0 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); scroll-snap-align: start; }
+.vscroll-wrap .snav {
+  position: absolute; top: 42%; z-index: 2; width: 36px; height: 36px; border-radius: 50%;
+  border: none; background: var(--primary); color: #fff; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(49, 46, 129, 0.3); transition: opacity .2s;
+}
+.vscroll-wrap .snav.prev { left: -16px; }
+.vscroll-wrap .snav.next { right: -16px; }
+.vscroll-wrap .snav[disabled] { opacity: 0; pointer-events: none; }
+
 /* tabs */
 .tabpane { display: none; }
 .tabpane.is-active { display: block; }
@@ -97,6 +116,8 @@ a:hover { color: var(--primary); }
   .vgrid { grid-template-columns: repeat(min(var(--cols, 5), 4), minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
+  .vgrid.vscroll { --cols: 2 !important; }
+  .vscroll-wrap .snav { display: none; }
   .reel-item { flex: 1 1 100%; }
   .reel-item.reel-stack { flex: 0 0 70%; }
   .publication-title { font-size: 3rem; }
