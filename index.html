@@ -158,18 +158,6 @@
   </div>
 </section>
 
-<!-- ======================= Temporal control ======================= -->
-<section class="hero is-small band">
-  <div class="hero-body has-text-centered"><h1 class="title is-2 band-title">Temporal Control</h1></div>
-</section>
-<section class="section" id="tempo">
-  <div class="container is-widescreen">
-    <p class="section-desc">Prompts from TempoControl ask for an event at a given time (marked in red in each prompt). Each chunk of delta tokens covers one third of a second, so DeTAR places the event at the requested time.</p>
-    <div class="legend"><span class="chip">Top: PhiZero</span><span class="chip ours">Bottom: DeTAR</span></div>
-    <div class="vgrid" data-section="tempo" style="--cols:6"></div>
-  </div>
-</section>
-
 <!-- ======================= Motion transfer ======================= -->
 <section class="hero is-small band">
   <div class="hero-body has-text-centered"><h1 class="title is-2 band-title">Zero-Shot Motion Transfer</h1></div>
@@ -179,6 +167,18 @@
     <p class="section-desc">The first frame is edited to a new subject, and DeTAR renders it with the delta tokens of the source video, without any fine-tuning.</p>
     <div class="legend"><span class="chip">Top: source video</span><span class="chip ours">Bottom: DeTAR transfer</span></div>
     <div class="vgrid" data-section="transfer" style="--cols:5"></div>
+  </div>
+</section>
+
+<!-- ======================= Temporal control ======================= -->
+<section class="hero is-small band">
+  <div class="hero-body has-text-centered"><h1 class="title is-2 band-title">Temporal Control</h1></div>
+</section>
+<section class="section" id="tempo">
+  <div class="container is-widescreen">
+    <p class="section-desc">Prompts from TempoControl ask for an event at a given time (marked in red in each prompt). Each chunk of delta tokens covers one third of a second, so DeTAR places the event at the requested time.</p>
+    <div class="legend"><span class="chip">Top: PhiZero</span><span class="chip ours">Bottom: DeTAR</span></div>
+    <div class="vgrid" data-section="tempo" style="--cols:6"></div>
   </div>
 </section>
 
