@@ -22,13 +22,16 @@ a:hover { color: var(--primary); }
 
 /* results reel */
 .reel-section { padding: 0.5rem 1.5rem 2.6rem; }
-.reel { display: grid; grid-template-columns: 1fr 1fr 1fr 0.5fr; gap: 14px; align-items: end; }
+/* each item grows in proportion to its aspect ratio (width / height), so all videos end up exactly the same height */
+.reel { display: flex; gap: 14px; align-items: flex-start; }
+.reel-item { flex: 1.7333 1 0; min-width: 0; }
+.reel-item.reel-stack { flex: 0.8595 1 0; }
 .stack-wrap { position: relative; }
 .stack-tag { position: absolute; left: 6px; font-size: 0.68rem; font-weight: 600; color: #fff; background: rgba(49, 46, 129, 0.85); padding: 1px 7px; border-radius: 999px; }
 .stack-tag.top { top: 6px; background: rgba(0, 0, 0, 0.55); }
 .stack-tag.bottom { top: calc(50% + 6px); }
 .reel-item { margin: 0; }
-.reel-item figcaption { font-size: 0.92rem; font-weight: 500; color: var(--primary); text-align: center; margin-bottom: 0.45rem; }
+.reel-item figcaption { font-size: 0.92rem; font-weight: 500; color: var(--primary); text-align: center; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reel-item video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 22px rgba(49, 46, 129, 0.16); background: #000; }
 .reel-note { text-align: center; font-size: 0.82rem; color: #8a8f98; margin-top: 0.6rem; }
 .tldr { max-width: 900px; margin: 1.4rem auto 0 !important; font-size: 1.08rem !important; color: var(--ink-2) !important; line-height: 1.65; }
@@ -87,12 +90,14 @@ a:hover { color: var(--primary); }
 
 /* responsive */
 @media (max-width: 1023px) {
-  .reel { grid-template-columns: 1fr 1fr; }
-  .reel-stack { max-width: 50%; margin: 0 auto !important; grid-column: 1 / -1; }
+  .reel { flex-wrap: wrap; }
+  .reel-item { flex: 1 1 45%; }
+  .reel-item.reel-stack { flex: 0 0 40%; margin: 0 auto !important; }
   .vgrid { grid-template-columns: repeat(min(var(--cols, 5), 4), minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .reel { grid-template-columns: 1fr; }
+  .reel-item { flex: 1 1 100%; }
+  .reel-item.reel-stack { flex: 0 0 70%; }
   .publication-title { font-size: 3rem; }
   .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
